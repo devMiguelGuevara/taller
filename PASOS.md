@@ -136,7 +136,7 @@ rustup toolchain uninstall 1.101.0
 
 | Qué | Resultado |
 |---|---|
-| Pruebas automáticas | 38 aprobadas, 0 fallos |
+| Pruebas automáticas | 39 aprobadas, 0 fallos |
 | Plan de migración frente a la salida directa del motor | Igual en 4 proyectos de 4 |
 | Archivos analizados, antes y después | 51 huellas, idénticas |
 | Abrir la ventana | 0,15 s; la primera vez, 0,48 s |

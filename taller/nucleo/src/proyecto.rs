@@ -1,6 +1,6 @@
 //! La ficha de cada proyecto y en qué estación va. Todo se guarda en `proyectos/<nombre>/`.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, bail, ensure};
 use serde::{Deserialize, Serialize};
@@ -131,8 +131,8 @@ pub struct Taller {
 }
 
 impl Taller {
-    /// Busca hacia arriba, desde el programa y desde la carpeta actual, la que contiene `taller/`
-    /// y `proyectos/`. `TALLER_RAIZ` la fija a mano.
+    /// Busca hacia arriba, desde el programa y desde la carpeta actual, la que contiene
+    /// `Taller.bat`. `TALLER_RAIZ` la fija a mano.
     pub fn encuentra() -> anyhow::Result<Self> {
         if let Some(r) = std::env::var_os("TALLER_RAIZ").filter(|r| !r.is_empty()) {
             let raiz = PathBuf::from(r);
@@ -140,13 +140,11 @@ impl Taller {
             return Ok(Taller { raiz });
         }
         let desde = [std::env::current_exe().ok(), std::env::current_dir().ok()];
-        desde
-            .iter()
-            .flatten()
-            .flat_map(|p| p.ancestors())
-            .find(|p| p.join("proyectos").is_dir() && p.join("taller").is_dir())
-            .map(|p| Taller { raiz: p.to_path_buf() })
-            .context("no encuentro la carpeta del taller (la que contiene «taller» y «proyectos»)")
+        desde.iter().flatten().find_map(|p| Self::desde(p)).context("no encuentro la carpeta del taller (la que contiene Taller.bat)")
+    }
+
+    fn desde(p: &Path) -> Option<Self> {
+        p.ancestors().find(|p| p.join("Taller.bat").is_file()).map(|p| Taller { raiz: p.to_path_buf() })
     }
 
     pub fn proyectos(&self) -> PathBuf {
@@ -313,6 +311,16 @@ pub(crate) mod pruebas {
             aprobada: None,
             encargo: None,
         }
+    }
+
+    #[test]
+    fn se_encuentra_aunque_no_haya_proyectos() {
+        let t = Temporal::nueva("raiz");
+        let programa = t.0.join(r"taller\bin\taller.exe");
+        assert!(Taller::desde(&programa).is_none());
+        std::fs::remove_dir(t.0.join("proyectos")).unwrap();
+        std::fs::write(t.0.join("Taller.bat"), "").unwrap();
+        assert_eq!(Taller::desde(&programa).unwrap().raiz, t.0);
     }
 
     #[test]
