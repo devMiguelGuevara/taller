@@ -2,7 +2,7 @@
 setlocal DisableDelayedExpansion
 chcp 65001 >nul <nul
 cd /d "%~dp0"
-set "TALLER_RAIZ=%~dp0."
+for %%I in ("%~dp0.") do set "TALLER_RAIZ=%%~fI"
 set "VENTANA=%~dp0taller\bin\taller-ventana.exe"
 set "CONSOLA=%~dp0taller\bin\taller.exe"
 if not exist "%VENTANA%" goto falta
