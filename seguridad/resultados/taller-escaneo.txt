@@ -1,0 +1,33 @@
+# Dependencias de rust-anything
+=== vendor: 6230 archivos, 294 pistas
+   alta   binario                  prueba  3
+   alta   captura-teclado          codigo  4
+   alta   defender-manipulado      codigo  1
+   alta   descarga-y-ejecuta       ci      1
+   alta   inyeccion-procesos       codigo  11
+   alta   robo-credenciales        codigo  1
+   info   ejecuta-procesos         codigo  208
+   info   ejecuta-procesos         prueba  32
+   info   ejecuta-procesos         texto   2
+   media  persistencia             codigo  28
+   media  unicode-oculto           codigo  2
+   media  unicode-oculto           prueba  1
+
+# Dependencias de taller
+=== vendor: 29675 archivos, 822 pistas
+   alta   binario                  prueba  5
+   alta   captura-teclado          codigo  44
+   alta   defender-manipulado      codigo  8
+   alta   descarga-y-ejecuta       ci      4
+   alta   descarga-y-ejecuta       codigo  1
+   alta   inyeccion-procesos       codigo  80
+   alta   powershell-ofuscado      codigo  8
+   alta   robo-credenciales        codigo  8
+   info   ejecuta-procesos         ci      1
+   info   ejecuta-procesos         codigo  391
+   info   ejecuta-procesos         prueba  85
+   info   ejecuta-procesos         texto   6
+   media  ia-descarga-remota       texto   2
+   media  persistencia             codigo  173
+   media  unicode-oculto           codigo  3
+   media  unicode-oculto           prueba  3

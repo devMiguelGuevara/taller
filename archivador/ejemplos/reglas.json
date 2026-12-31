@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "name": "Fotos por mes",
+      "folder": "C:\\Users\\TU_USUARIO\\Downloads",
+      "conditions": [
+        { "type": "kind", "kinds": ["image"] }
+      ],
+      "action": { "type": "move_to_template", "template": "C:\\Users\\TU_USUARIO\\Pictures\\{year}\\{month}" }
+    },
+    {
+      "name": "Facturas",
+      "folder": "C:\\Users\\TU_USUARIO\\Downloads",
+      "join": "all",
+      "conditions": [
+        { "type": "extension", "list": ["pdf"] },
+        { "type": "name", "op": "contains", "text": "factura" }
+      ],
+      "action": { "type": "move_to", "folder": "C:\\Users\\TU_USUARIO\\Documents\\Facturas" }
+    },
+    {
+      "name": "Instaladores viejos",
+      "folder": "C:\\Users\\TU_USUARIO\\Downloads",
+      "conditions": [
+        { "type": "extension", "list": ["exe", "msi"] },
+        { "type": "age", "field": "modified", "cmp": "greater", "days": 90 }
+      ],
+      "action": { "type": "recycle" }
+    }
+  ]
+}

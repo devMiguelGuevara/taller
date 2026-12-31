@@ -1,0 +1,377 @@
+import { AboutSlint, Button, ComboBox, LineEdit, Palette, ScrollView, Spinner, StandardListView, StandardTableView, TabWidget } from "std-widgets.slint";
+
+export enum Vista { vacia, proyecto, nuevo, referencia, lenguaje, acerca }
+
+export struct Estacion {
+    numero: int,
+    nombre: string,
+    detalle: string,
+    // 0 hecha, 1 pendiente, 2 opcional, 3 no aplica
+    estado: int,
+    siguiente: bool,
+    boton: string,
+    otro: string,
+}
+
+export struct Opcion {
+    nombre: string,
+    memoria: string,
+    estado: string,
+    cuando: string,
+}
+
+global Color {
+    out property <bool> oscuro: Palette.color-scheme == ColorScheme.dark;
+    out property <brush> bien: oscuro ? #6ccb5f : #0f7b0f;
+    out property <brush> error: oscuro ? #ff99a4 : #c42b1c;
+    out property <brush> tenue: Palette.foreground.with-alpha(0.72);
+    out property <brush> linea: Palette.foreground.with-alpha(0.12);
+    out property <brush> panel: Palette.foreground.with-alpha(0.04);
+}
+
+component Titulo inherits Text {
+    font-size: 20px;
+    font-weight: 600;
+    wrap: word-wrap;
+    accessible-role: text;
+}
+
+component Tenue inherits Text {
+    color: Color.tenue;
+    wrap: word-wrap;
+}
+
+component Campo inherits VerticalLayout {
+    in property <string> nombre;
+    in property <string> ayuda;
+    spacing: 4px;
+    alignment: start;
+    Text { text: root.nombre; font-weight: 600; }
+    @children
+    if root.ayuda != "": Tenue { text: root.ayuda; font-size: 12px; }
+}
+
+component Fila inherits Rectangle {
+    in property <Estacion> dato;
+    in property <bool> libre;
+    callback boton;
+    callback otro;
+    border-radius: 6px;
+    background: dato.siguiente ? Palette.accent-background.with-alpha(0.12) : transparent;
+    accessible-role: groupbox;
+    accessible-label: "\{dato.numero}. \{dato.nombre}: \{dato.estado == 0 ? "hecha" : dato.estado == 1 ? "pendiente" : dato.estado == 2 ? "opcional" : "no aplica"}";
+    HorizontalLayout {
+        padding: 8px;
+        spacing: 12px;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 26px;
+                height: 26px;
+                border-radius: 13px;
+                border-width: dato.estado == 0 ? 0px : 1px;
+                border-color: dato.siguiente ? Palette.accent-background : Color.tenue;
+                background: dato.estado == 0 ? Color.bien : transparent;
+                Text {
+                    text: dato.estado == 0 ? "✓" : dato.numero;
+                    color: dato.estado == 0 ? (Color.oscuro ? #000000 : #ffffff) : dato.siguiente ? Palette.foreground : Color.tenue;
+                    font-weight: 600;
+                }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            Text { text: dato.nombre; font-weight: 600; color: dato.estado == 3 ? Color.tenue : Palette.foreground; }
+            Tenue { text: dato.detalle; }
+        }
+        VerticalLayout {
+            alignment: center;
+            HorizontalLayout {
+                spacing: 8px;
+                if dato.otro != "": Button { text: dato.otro; enabled: root.libre; accessible-description: dato.nombre; clicked => { root.otro(); } }
+                if dato.boton != "": Button { text: dato.boton; primary: dato.siguiente; enabled: root.libre; accessible-description: dato.nombre; clicked => { root.boton(); } }
+            }
+        }
+    }
+}
+
+component Pagina inherits VerticalLayout {
+    padding: 24px;
+    spacing: 16px;
+    alignment: start;
+}
+
+export component Ventana inherits Window {
+    title: "Taller";
+    icon: @image-url("taller.svg");
+    preferred-width: 1080px;
+    preferred-height: 720px;
+    min-width: 760px;
+    min-height: 480px;
+    default-font-family: "Segoe UI";
+    default-font-size: 14px;
+
+    in-out property <Vista> vista: Vista.vacia;
+    in property <[StandardListViewItem]> proyectos;
+    in-out property <int> elegido: -1;
+    in property <string> nombre;
+    in property <string> objetivo;
+    in property <string> ficha;
+    in property <[Estacion]> estaciones;
+    in property <[[StandardListViewItem]]> piezas;
+    // El texto completo de cada pieza: en la tabla no siempre cabe.
+    in property <[string]> detalles;
+    in property <string> resumen-plan;
+    in property <[Opcion]> lenguajes;
+    in property <string> version;
+    in property <string> faltan;
+
+    in-out property <string> aviso;
+    in-out property <bool> aviso-malo;
+    in property <bool> ocupado;
+    in property <bool> cancelando;
+
+    in-out property <string> n-origen;
+    in-out property <string> r-uso;
+
+    callback elegir(int);
+    callback accion(int, bool);
+    callback crear(string, string, int, string, string);
+    callback busca-archivo();
+    callback busca-carpeta();
+    callback clasifica(string);
+    callback apuntar(string, string, string);
+    callback elegir-lenguaje(string, string);
+    callback cancelar();
+    callback abrir-carpeta();
+
+    callback terminado();
+
+    public function tema(oscuro: bool) {
+        Palette.color-scheme = oscuro ? ColorScheme.dark : ColorScheme.light;
+    }
+
+    public function ir(v: Vista) {
+        if !root.ocupado {
+            root.aviso = "";
+        }
+        root.vista = v;
+    }
+    function volver() {
+        root.ir(root.elegido >= 0 ? Vista.proyecto : Vista.vacia);
+    }
+
+    HorizontalLayout {
+        // Lista de proyectos
+        Rectangle {
+            width: 250px;
+            background: Color.panel;
+            VerticalLayout {
+                padding: 12px;
+                spacing: 12px;
+                Titulo { text: "Taller"; }
+                StandardListView {
+                    vertical-stretch: 1;
+                    model: root.proyectos;
+                    current-item <=> root.elegido;
+                    accessible-label: "Proyectos";
+                    current-item-changed(i) => { root.ir(Vista.proyecto); root.elegir(i); }
+                }
+                Button { text: "Nuevo proyecto"; primary: root.proyectos.length == 0; enabled: !root.ocupado; clicked => { root.ir(Vista.nuevo); } }
+                Button { text: "Acerca de"; clicked => { root.ir(Vista.acerca); } }
+            }
+            Rectangle { x: parent.width - 1px; width: 1px; background: Color.linea; }
+        }
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            Rectangle {
+                vertical-stretch: 1;
+                clip: true;
+
+                if root.vista == Vista.vacia: VerticalLayout {
+                    alignment: center;
+                    spacing: 12px;
+                    padding: 40px;
+                    Titulo { text: root.proyectos.length == 0 ? "Todavía no hay proyectos" : "Elige un proyecto"; horizontal-alignment: center; }
+                    Tenue { horizontal-alignment: center; text: "Cada proyecto va desde un programa de partida hasta el encargo para rehacerlo. El programa se lee, nunca se ejecuta."; }
+                    if root.faltan != "": Tenue { horizontal-alignment: center; text: "Falta en este PC: " + root.faltan; }
+                }
+
+                if root.vista == Vista.proyecto: VerticalLayout {
+                    padding: 24px;
+                    spacing: 12px;
+                    HorizontalLayout {
+                        spacing: 12px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 2px;
+                            Titulo { text: root.nombre; }
+                            Text { text: root.objetivo; wrap: word-wrap; }
+                            Tenue { text: root.ficha; }
+                        }
+                        VerticalLayout { alignment: start; Button { text: "Abrir carpeta"; clicked => { root.abrir-carpeta(); } } }
+                    }
+                    TabWidget {
+                        vertical-stretch: 1;
+                        Tab {
+                            title: "Estaciones";
+                            ScrollView {
+                                VerticalLayout {
+                                    padding: 4px;
+                                    spacing: 2px;
+                                    alignment: start;
+                                    for e in root.estaciones: Fila {
+                                        dato: e;
+                                        libre: !root.ocupado;
+                                        boton => { root.accion(e.numero, true); }
+                                        otro => { root.accion(e.numero, false); }
+                                    }
+                                }
+                            }
+                        }
+                        Tab {
+                            title: "Plan de migración";
+                            VerticalLayout {
+                                padding: 8px;
+                                spacing: 8px;
+                                Tenue { text: root.resumen-plan; }
+                                tabla := StandardTableView {
+                                    vertical-stretch: 1;
+                                    accessible-label: "Piezas del código";
+                                    columns: [
+                                        { title: "Pieza", horizontal-stretch: 2, min-width: 160px },
+                                        { title: "Líneas", width: 90px },
+                                        { title: "Estado", width: 110px },
+                                        { title: "Pruebas", width: 95px },
+                                        { title: "Lo más delicado", horizontal-stretch: 3, min-width: 200px },
+                                    ];
+                                    rows: root.piezas;
+                                }
+                                if tabla.current-row >= 0 && tabla.current-row < root.detalles.length: Text { text: root.detalles[tabla.current-row]; wrap: word-wrap; }
+                            }
+                        }
+                    }
+                }
+
+                if root.vista == Vista.nuevo: ScrollView {
+                    Pagina {
+                        private property <int> permiso: tipo.current-index;
+                        private property <string> prueba;
+                        init => { n.focus(); }
+                        Titulo { text: "Proyecto nuevo"; }
+                        Campo { nombre: "Nombre"; n := LineEdit { accessible-label: "Nombre"; placeholder-text: "Mi proyecto"; } }
+                        Campo { nombre: "Qué quieres conseguir"; o := LineEdit { accessible-label: "Qué quieres conseguir"; } }
+                        Campo {
+                            nombre: "Qué permiso tienes sobre el programa de partida";
+                            ayuda: permiso == 3 ? "No se mirará por dentro: solo se describe lo que se ve al usarlo." : "";
+                            tipo := ComboBox { accessible-label: "Permiso"; model: ["Es mío", "Licencia libre", "Permiso por escrito", "Ninguno"]; }
+                        }
+                        if permiso == 1 || permiso == 2: Campo {
+                            nombre: permiso == 1 ? "Qué licencia tiene" : "Dónde está el permiso";
+                            LineEdit { accessible-label: permiso == 1 ? "Qué licencia tiene" : "Dónde está el permiso"; text <=> prueba; }
+                        }
+                        Campo {
+                            nombre: "Programa o carpeta de partida (opcional)";
+                            HorizontalLayout {
+                                spacing: 8px;
+                                LineEdit { horizontal-stretch: 1; accessible-label: "Programa o carpeta de partida"; text <=> root.n-origen; }
+                                Button { text: "Archivo…"; clicked => { root.busca-archivo(); } }
+                                Button { text: "Carpeta…"; clicked => { root.busca-carpeta(); } }
+                            }
+                        }
+                        HorizontalLayout {
+                            alignment: end;
+                            spacing: 8px;
+                            Button { text: "Cancelar"; clicked => { root.volver(); } }
+                            Button { text: "Crear"; primary: true; clicked => { root.crear(n.text, o.text, permiso, prueba, root.n-origen); } }
+                        }
+                    }
+                }
+
+                if root.vista == Vista.referencia: ScrollView {
+                    Pagina {
+                        init => { e.focus(); }
+                        Titulo { text: "Referencia para " + root.nombre; }
+                        Campo { nombre: "Enlace o nombre"; e := LineEdit { accessible-label: "Enlace o nombre"; placeholder-text: "https://"; } }
+                        Campo {
+                            nombre: "Licencia";
+                            ayuda: root.r-uso;
+                            l := LineEdit { accessible-label: "Licencia"; placeholder-text: "MIT, GPL-3.0… Vacío si no tiene"; edited(t) => { root.clasifica(t); } }
+                        }
+                        Campo { nombre: "Para qué sirve (opcional)"; q := LineEdit { accessible-label: "Para qué sirve"; } }
+                        HorizontalLayout {
+                            alignment: end;
+                            spacing: 8px;
+                            Button { text: "Cancelar"; clicked => { root.volver(); } }
+                            Button { text: "Añadir"; primary: true; clicked => { root.apuntar(e.text, l.text, q.text); } }
+                        }
+                    }
+                }
+
+                if root.vista == Vista.lenguaje: ScrollView {
+                    Pagina {
+                        init => { m.focus(); }
+                        Titulo { text: "Lenguaje de " + root.nombre; }
+                        Campo { nombre: "Motivo (opcional)"; m := LineEdit { accessible-label: "Motivo"; } }
+                        for x in root.lenguajes: Rectangle {
+                            border-radius: 6px;
+                            border-width: 1px;
+                            border-color: Color.linea;
+                            HorizontalLayout {
+                                padding: 12px;
+                                spacing: 12px;
+                                VerticalLayout {
+                                    horizontal-stretch: 1;
+                                    Text { text: x.nombre; font-weight: 600; }
+                                    Text { text: x.cuando; wrap: word-wrap; }
+                                    Tenue { text: "Memoria: " + x.memoria + ". Estado: " + x.estado + "."; }
+                                }
+                                VerticalLayout { alignment: center; Button { text: "Elegir " + x.nombre; clicked => { root.elegir-lenguaje(x.nombre, m.text); } } }
+                            }
+                        }
+                        HorizontalLayout { alignment: end; Button { text: "Cancelar"; clicked => { root.volver(); } } }
+                    }
+                }
+
+                if root.vista == Vista.acerca: ScrollView {
+                    Pagina {
+                        Titulo { text: "Taller " + root.version; }
+                        Text { wrap: word-wrap; text: "Lee programas y código para preparar cómo rehacerlos. No ejecuta ni modifica lo que analiza, y no usa la red."; }
+                        Text { wrap: word-wrap; text: "Motores: rust-anything para código fuente y REA para programas compilados. Las licencias están en taller\\LICENCIAS.md."; }
+                        if root.faltan != "": Text { wrap: word-wrap; text: "Falta en este PC: " + root.faltan; }
+                        HorizontalLayout { alignment: start; AboutSlint { width: 260px; } }
+                        HorizontalLayout { alignment: end; Button { text: "Volver"; clicked => { root.volver(); } } }
+                    }
+                }
+            }
+
+            // Avisos y avance
+            if root.aviso != "" || root.ocupado: Rectangle {
+                background: Color.panel;
+                Rectangle { y: 0px; height: 1px; background: Color.linea; }
+                HorizontalLayout {
+                    padding: 12px;
+                    padding-left: 24px;
+                    padding-right: 24px;
+                    spacing: 12px;
+                    if root.ocupado: VerticalLayout { alignment: center; Spinner { indeterminate: true; width: 20px; height: 20px; } }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        alignment: center;
+                        Text {
+                            text: root.aviso;
+                            wrap: word-wrap;
+                            color: root.aviso-malo ? Color.error : Palette.foreground;
+                            accessible-role: text;
+                            accessible-label: (root.aviso-malo ? "Error: " : "") + root.aviso;
+                        }
+                    }
+                    if root.ocupado: VerticalLayout { alignment: center; Button { text: root.cancelando ? "Cancelando…" : "Cancelar"; enabled: !root.cancelando; clicked => { root.cancelar(); } } }
+                    if !root.ocupado: VerticalLayout { alignment: center; Button { text: "Cerrar aviso"; clicked => { root.aviso = ""; } } }
+                }
+            }
+        }
+    }
+}

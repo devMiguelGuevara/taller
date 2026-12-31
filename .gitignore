@@ -1,0 +1,14 @@
+# Programas compilados: se crean con scripts/construir*.ps1
+*.exe
+bin/
+target/
+
+# Código ajeno que descarga scripts/clonar.ps1
+repos/
+_cuarentena/
+
+# Proyectos y notas privadas
+proyectos/
+notas/planes/
+.claude/
+.obsidian/

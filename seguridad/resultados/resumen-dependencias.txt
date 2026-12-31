@@ -1,0 +1,58 @@
+=== rust-anything: 166 paquetes, 0 avisos, malware: 0
+=== rscode: 849 paquetes, 8 avisos, malware: 0
+   sin clasificar chrono 0.4.46  RUSTSEC-2026-0543  chrono is unmaintained
+   sin clasificar paste 1.0.15  RUSTSEC-2024-0436  paste - no longer maintained
+   sin clasificar ttf-parser 0.25.1  RUSTSEC-2026-0192  `ttf-parser` is unmaintained
+   sin clasificar zbus 5.19.0  RUSTSEC-2026-0724  A message with an unknown header field can cut a program off from D-Bus
+   sin clasificar zbus 6.8.0  RUSTSEC-2026-0724  A message with an unknown header field can cut a program off from D-Bus
+   sin clasificar zbus_names 4.3.5  RUSTSEC-2026-0371  `zbus_names` is unmaintained
+   sin clasificar zvariant 5.15.1  RUSTSEC-2026-0370  `zvariant` is unmaintained
+   sin clasificar zvariant_derive 5.15.1  RUSTSEC-2026-0372  `zvariant_derive` is unmaintained
+   git: git+https://github.com/longbridge/gpui-fast?rev=c606fa619ddeed9fb6b2635a9a3ecba31b70f99e#c606fa619ddeed9fb6b2635a9a3ecba31b70f99e
+   git: git+https://github.com/rokartur/libghostty-rs?rev=10df3e1850e4cad560cfd3e0a9a58e3f7e4a0557#10df3e1850e4cad560cfd3e0a9a58e3f7e4a0557
+   git: git+https://github.com/zed-industries/font-kit?rev=94b0f28166665e8fd2f53ff6d268a14955c82269#94b0f28166665e8fd2f53ff6d268a14955c82269
+   git: git+https://github.com/zed-industries/wasm_thread?rev=0cf96c7708dfb97ccf3da50347e25edcf75d6937#0cf96c7708dfb97ccf3da50347e25edcf75d6937
+   git: git+https://github.com/zed-industries/xim-rs.git?rev=16f35a2c881b815a2b6cdfd6687988e84f8447d8#16f35a2c881b815a2b6cdfd6687988e84f8447d8
+=== rustyfiles (4 librerias): 328 paquetes, 12 avisos, malware: 0
+   sin clasificar chrono 0.4.46  RUSTSEC-2026-0543  chrono is unmaintained
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0574  `FindMutView::pop` after mutating the value would lead to a use after free
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0575  `Spsc::peek` used `Relaxed` ordering where it should have use `Acquire`
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0576  `IndexMap::truncate` could lead to an inconsistent state
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0577  Panicking `Drop` implementation could lead to UB
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0578  `SortedLinkedList::zeroize` lead to an inconsistent state
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0579  The `Deque` implementation from `TryFrom` was wrong when the `Deque` ended up full
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0580  The treiber stack implementation in heapless had a race condition
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0581  `Deque::make_contiguous` could lead to broken invariants
+   sin clasificar heapless 0.8.0  RUSTSEC-2026-0582  On maps of `u16::MAX` elements, `IndexMap::insert` could lead to a broken invariant
+   sin clasificar paste 1.0.15  RUSTSEC-2024-0436  paste - no longer maintained
+   sin clasificar ttf-parser 0.25.1  RUSTSEC-2026-0192  `ttf-parser` is unmaintained
+   git: git+https://github.com/storytold/filmcraft?rev=c2f65871e998cca4700a74dbcf9348cab51fb06b#c2f65871e998cca4700a74dbcf9348cab51fb06b
+=== plane (web): 1358 paquetes, 26 avisos, malware: 0
+   MODERATE       axios 1.20.0  GHSA-26pv-57r2-4g6r  Axios: allowAbsoluteUrls bypass can redirect requests from a slash-only baseURL
+   HIGH           axios 1.20.0  GHSA-6746-99mh-37fc  axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup
+   MODERATE       css-what 6.2.2  GHSA-2xp8-p559-r942  css-what: Deeply nested selectors overflow the parser call stack
+   MODERATE       css-what 6.2.2  GHSA-4x64-245j-54h4  css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS in
+   MODERATE       css-what 6.2.2  GHSA-9j36-46c5-8qff  css-what: Serializing deeply nested selector ASTs exhausts the call stack
+   HIGH           domutils 3.2.2  GHSA-42h4-gpjh-8xhf  domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubs
+   MODERATE       domutils 3.2.2  GHSA-5pwf-qwq7-cwxj  domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElem
+   HIGH           domutils 3.2.2  GHSA-67qx-9g9r-35qr  domutils: Nested feed items multiply media objects in getFeed()
+   MODERATE       domutils 3.2.2  GHSA-f3vc-4w2g-4762  domutils: Deeply nested documents overflow the call stack during text extraction
+   MODERATE       domutils 3.2.2  GHSA-pvqx-4ghw-x6gp  domutils: Comparing the positions of deeply nested nodes takes quadratic time
+   MODERATE       domutils 3.2.2  GHSA-qx47-vpjg-465w  domutils: Deeply nested documents make find() and findAll() take quadratic time
+   HIGH           domutils 4.0.2  GHSA-42h4-gpjh-8xhf  domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubs
+   MODERATE       domutils 4.0.2  GHSA-5pwf-qwq7-cwxj  domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElem
+   HIGH           domutils 4.0.2  GHSA-67qx-9g9r-35qr  domutils: Nested feed items multiply media objects in getFeed()
+   MODERATE       domutils 4.0.2  GHSA-f3vc-4w2g-4762  domutils: Deeply nested documents overflow the call stack during text extraction
+   MODERATE       domutils 4.0.2  GHSA-pvqx-4ghw-x6gp  domutils: Comparing the positions of deeply nested nodes takes quadratic time
+   MODERATE       domutils 4.0.2  GHSA-qx47-vpjg-465w  domutils: Deeply nested documents make find() and findAll() take quadratic time
+   MODERATE       i18next 25.10.9  GHSA-6jcc-5g8w-32mx  i18next deepExtend recurses into inherited built-ins, allowing corruption of shared built-in ob
+   HIGH           parse5 7.3.0  GHSA-wp8c-jm64-5g84  parse5: denial of service through incorrect low-surrogate pairing
+   MODERATE       postcss-selector-parser 7.1.6  GHSA-67xj-gfww-g738  postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion
+   MODERATE       sanitize-html 2.18.1  GHSA-8g6g-w2rq-xcmc  sanitize-html: SMIL attributeName extra-colon bypass (e.g. "xlink:href:x") allows javascript: U
+   MODERATE       semver 5.7.2  GHSA-rfgr-cjwv-66j6  node-semver has Regular Expression Denial of Service (ReDoS) in range parsing
+   MODERATE       semver 6.3.1  GHSA-rfgr-cjwv-66j6  node-semver has Regular Expression Denial of Service (ReDoS) in range parsing
+   MODERATE       semver 7.8.5  GHSA-rfgr-cjwv-66j6  node-semver has Regular Expression Denial of Service (ReDoS) in range parsing
+   MODERATE       terser 5.43.1  GHSA-6jpm-p5cq-9q44  Terser: Input sourcemap sourcesContent leaks, revealing input source code
+   CRITICAL       vite 8.2.4  GHSA-p4f5-76q4-ffq7  Vite: Network-exposed development server permits remote code execution
+=== plane (api): 121 paquetes, 1 avisos, malware: 0
+   MODERATE       sqlparse 0.6.0  GHSA-xmww-55xg-h3vc  sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation

@@ -1,0 +1,30 @@
+=== plane: 5289 archivos, 50 pistas
+   alta   descarga-y-ejecuta       texto   1
+   info   ejecuta-procesos         codigo  3
+   media  script-instalacion-npm   codigo  44
+   media  secreto                  codigo  1
+   media  unicode-oculto           codigo  1
+=== rscode: 2768 archivos, 194 pistas
+   info   ejecuta-procesos         ci      6
+   info   ejecuta-procesos         codigo  146
+   info   ejecuta-procesos         prueba  19
+   info   ejecuta-procesos         texto   5
+   media  bloque-base64            codigo  1
+   media  persistencia             codigo  4
+   media  script-instalacion-npm   codigo  13
+=== rust-anything: 4156 archivos, 654 pistas
+   alta   descarga-y-ejecuta       codigo  2
+   alta   descarga-y-ejecuta       texto   1
+   alta   instruccion-oculta-ia    texto   3
+   info   ejecuta-procesos         ci      8
+   info   ejecuta-procesos         codigo  360
+   info   ejecuta-procesos         prueba  260
+   info   ejecuta-procesos         texto   12
+   media  codigo-dinamico          codigo  1
+   media  codigo-dinamico          prueba  4
+   media  script-instalacion-npm   codigo  1
+   media  unicode-oculto           codigo  1
+   media  unicode-oculto           prueba  1
+=== rustyfiles: 117 archivos, 9 pistas
+   info   ejecuta-procesos         codigo  7
+   info   ejecuta-procesos         prueba  2

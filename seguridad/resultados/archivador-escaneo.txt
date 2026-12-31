@@ -1,0 +1,15 @@
+=== vendor: 11897 archivos, 336 pistas
+   alta   binario                  codigo  3
+   alta   binario                  prueba  3
+   alta   captura-teclado          codigo  25
+   alta   defender-manipulado      codigo  4
+   alta   descarga-y-ejecuta       ci      1
+   alta   descarga-y-ejecuta       codigo  1
+   alta   inyeccion-procesos       codigo  38
+   alta   powershell-ofuscado      codigo  4
+   alta   robo-credenciales        codigo  4
+   info   ejecuta-procesos         codigo  166
+   info   ejecuta-procesos         prueba  27
+   info   ejecuta-procesos         texto   2
+   media  persistencia             codigo  56
+   media  secreto                  codigo  2

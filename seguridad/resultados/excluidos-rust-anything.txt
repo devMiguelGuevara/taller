@@ -1,0 +1,5 @@
+.githooks/pre-commit
+.mcp.json
+demo/real-world/maskito-rs/cases.jsonl.gz
+demo/real-world/python-colorsys-rs/python/colorsys_pkg_rs/_native.abi3.so
+plugin/.mcp.json

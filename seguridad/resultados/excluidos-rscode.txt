@@ -1,0 +1,2 @@
+extensions/builtin/blood/extension.wasm
+port/fixtures/zed-toml/toml.wasm

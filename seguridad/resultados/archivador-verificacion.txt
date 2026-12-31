@@ -1,0 +1,21 @@
+bien  comparar contenido=False: código 1
+bien    mismos grupos que Python: {'Solo en A': 152, 'Solo en B': 131, 'Más recientes en B': 81, 'Misma fecha y distinto tamaño': 99, 'Más recientes en A': 93}
+bien  comparar contenido=True: código 1
+bien    mismos grupos que Python: {'Solo en A': 152, 'Solo en B': 131, 'Distintos por dentro': 99, 'Solo cambia la fecha (el contenido es igual)': 81, 'Misma fecha y distinto tamaño': 99, 'Más recientes en A': 93}
+bien  una carpeta consigo misma: 0
+bien  comparar no modifica nada (5987 elementos)
+   tar crea w.7z 0 
+   tar crea w.iso 0 
+   tar crea w.zip 0 
+bien  listar py.tar: 40 archivos, mismos nombres y tamaños
+bien  listar py.tar.bz2: 40 archivos, mismos nombres y tamaños
+bien  listar py.tar.gz: 40 archivos, mismos nombres y tamaños
+bien  listar py.tar.xz: 40 archivos, mismos nombres y tamaños
+bien  listar py.zip: 40 archivos, mismos nombres y tamaños
+bien  listar w.7z: 40 archivos, mismos nombres y tamaños
+bien  listar w.iso: 40 archivos, mismos nombres y tamaños
+bien  listar w.zip: 40 archivos, mismos nombres y tamaños
+bien  archivos dañados: solo códigos 0 o 2 {0: 30, 2: 66}
+bien  listar no modifica nada (6040 elementos)
+
+FALLOS: ninguno

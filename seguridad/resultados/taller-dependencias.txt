@@ -1,0 +1,16 @@
+Revisión del 30-12-2026, antes de compilar.
+
+rust-anything: 166 paquetes externos, 166 de crates.io, 0 de Git. 6.064 archivos comprobados, 0 alterados. Sumas distintas de Cargo.lock: 0.
+taller:        608 paquetes externos, 608 de crates.io, 0 de Git. 29.067 archivos comprobados, 0 alterados. Sumas distintas de Cargo.lock: 0.
+               En Windows entran 304 en el programa y otros 11 solo al compilar; el resto es para otros sistemas.
+
+OSV: 0 marcados como malware y 0 vulnerabilidades. Avisos de «sin mantenimiento»:
+  bincode 2.0.1          RUSTSEC-2025-0141
+  chrono 0.4.46          RUSTSEC-2026-0543
+  pin-utils 0.1.1        RUSTSEC-2026-0441
+  ttf-parser 0.25.1      RUSTSEC-2026-0192
+  zbus_names 4.3.5       RUSTSEC-2026-0371
+  zvariant 5.15.2        RUSTSEC-2026-0370
+  zvariant_derive 5.15.1 RUSTSEC-2026-0372
+
+Windows Defender: sin amenazas en ninguno de los dos juegos.

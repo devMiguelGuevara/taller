@@ -1,0 +1,6 @@
+.claude/skills/branch-name/SKILL.md
+.claude/skills/create-pull-request/SKILL.md
+.claude/skills/react-doctor/SKILL.md
+.claude/skills/release-notes/SKILL.md
+.claude/skills/translate/SKILL.md
+.husky/pre-commit

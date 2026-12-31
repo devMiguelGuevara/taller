@@ -1,0 +1,17 @@
+[package]
+name = "archivador"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Compara carpetas, simula reglas de organización y lista archivos comprimidos. Solo lectura."
+
+[dependencies]
+rf-core = { path = "../crates/rf-core" }
+rf-archive = { path = "../crates/rf-archive" }
+anyhow.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+zip.workspace = true
+tar.workspace = true
